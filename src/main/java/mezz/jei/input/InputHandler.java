@@ -1,7 +1,11 @@
 package mezz.jei.input;
 
+import java.awt.Toolkit;
+import java.awt.datatransfer.StringSelection;
+
 import it.unimi.dsi.fastutil.ints.IntArraySet;
 import it.unimi.dsi.fastutil.ints.IntSet;
+import mezz.jei.Internal;
 import mezz.jei.api.ingredients.IIngredientHelper;
 import mezz.jei.api.ingredients.IIngredientRegistry;
 import mezz.jei.api.recipe.IFocus;
@@ -352,10 +356,38 @@ public class InputHandler {
             case SHOW_USES:
                 return showRecipeOrUses(IFocus.Mode.INPUT);
             case COPY_ID:
-                ;//return copyItemId();
+                return copyItemId();
         }
 
         return false;
+    }
+    private boolean copyItemId() {
+        int mouseX = MouseHelper.getX();
+        int mouseY = MouseHelper.getY();
+        IClickedIngredient<?> clicked = getIngredientUnderMouseForKey(mouseX, mouseY);
+        if (clicked == null) {
+            return false;
+        }
+
+        Object value = clicked.getValue();
+        IIngredientRegistry registry = Internal.getIngredientRegistry();
+        IIngredientHelper<Object> helper = registry.getIngredientHelper(value);
+        String id = helper.getUniqueId(value);
+
+        String[] parts = id.split(":");
+
+        String output;
+        if (parts.length == 3) {
+            output = parts[0] + ":" + parts[1] + "@" + parts[2];
+        } else {
+            output = id;
+        }
+
+        //Minecraft.getMinecraft().player.sendChatMessage(output);
+        Toolkit.getDefaultToolkit()
+                .getSystemClipboard()
+                .setContents(new StringSelection(output), null);
+        return true;
     }
 
     private boolean addBookmark(boolean isRecipe) {
