@@ -29,6 +29,7 @@ public final class KeyBindings {
 	public static final KeyBinding recipeBookmark;
 	public static final KeyBinding toggleBookmarkOverlay;
 	public static final KeyBinding crafting;
+	public static final KeyBinding copyId;
 	private static final List<KeyBinding> allBindings;
 
     static {
@@ -48,7 +49,8 @@ public final class KeyBindings {
 			bookmarkToTop = new KeyBinding("key.hei.bookmarkToTop", KeyConflictContext.GUI, KeyModifier.SHIFT, Keyboard.KEY_A, categoryName),
 			recipeBookmark = new KeyBinding("key.hei.recipeBookmark", KeyConflictContext.GUI, KeyModifier.CONTROL, Keyboard.KEY_A, categoryName),
 			toggleBookmarkOverlay = new KeyBinding("key.hei.toggleBookmarkOverlay", KeyConflictContext.GUI, Keyboard.KEY_NONE, categoryName),
-			crafting = new KeyBinding("key.hei.crafting", KeyConflictContext.GUI, KeyModifier.SHIFT, Keyboard.KEY_C, categoryName)
+			crafting = new KeyBinding("key.hei.crafting", KeyConflictContext.GUI, KeyModifier.SHIFT, Keyboard.KEY_C, categoryName),
+				copyId = new KeyBinding("key.hei.copyId", KeyConflictContext.GUI, KeyModifier.CONTROL, Keyboard.KEY_C, categoryName)
 		);
 	}
 

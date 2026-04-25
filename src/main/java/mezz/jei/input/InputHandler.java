@@ -48,7 +48,8 @@ public class InputHandler {
         SHOW_USES(KeyBindings.showUses),
         BOOKMARK(KeyBindings.bookmark),
         BOOKMARK_TO_TOP(KeyBindings.bookmarkToTop),
-        RECIPE_BOOKMARK(KeyBindings.recipeBookmark);
+        RECIPE_BOOKMARK(KeyBindings.recipeBookmark),
+        COPY_ID(KeyBindings.copyId);
 
         private KeyBinding keyBind;
 
@@ -350,6 +351,8 @@ public class InputHandler {
                 return showRecipeOrUses(IFocus.Mode.OUTPUT);
             case SHOW_USES:
                 return showRecipeOrUses(IFocus.Mode.INPUT);
+            case COPY_ID:
+                ;//return copyItemId();
         }
 
         return false;

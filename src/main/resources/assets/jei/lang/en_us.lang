@@ -58,6 +58,7 @@ key.hei.bookmarkToTop=Add a Bookmarked Ingredient to the top
 key.hei.recipeBookmark=Add/Remove a Bookmarked Recipe
 key.hei.toggleBookmarkOverlay=Show/Hide Bookmarked Ingredients
 key.hei.crafting=Autocraft Selected Bookmarked Recipes
+key.hei.copyId=Copy Item ID
 
 # Config
 config.jei.default=Default
